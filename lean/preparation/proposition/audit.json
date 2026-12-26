@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the earlier-prefix condition is empty, which imposes the ordinary least first term rule.",
+      "clause": "least",
+      "conclusion": "At the first unequal coordinate the non-strict inequality becomes strict. Equal copies meet every required inequality by reflexivity.",
+      "definitions": "The pointwise earlier-prefix condition is equivalent to comparison at the first unequal coordinate, by choosing the least differing index.",
+      "dependencies": "The minimum condition uses natural order and the least-index principle. Lean checked its equivalence with the pinned external formulation.",
+      "hypotheses": "Both sequences must be valid, while the competitor is allowed to omit eligible values anywhere in its range.",
+      "nonvacuity": "The verified existence result supplies a least sequence, and the finite prefix check independently recovers the initial term twelve.",
+      "quantifiers": "For every infinite valid competitor and every natural position, comparison is required only when all earlier terms match.",
+      "scope_and_credit": "This is the convention in line five of De Vlieger’s entry and in the pinned definition by max-otc. It applies to all infinite valid competitors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a candidate value appeared even once at any earlier index, the displayed program rejects it at the current index.",
+      "clause": "distinct",
+      "conclusion": "Each eligible value can occur at most once. Coverage in the permutation point separately provides at least one occurrence.",
+      "definitions": "Function.Injective means equal output values force equal indices, exactly expressing distinct sequence entries.",
+      "dependencies": "This clause uses function injectivity and natural-number equality, with no cardinality assumption about the eligible set.",
+      "hypotheses": "The condition belongs to validity and is imposed on every competitor used for lexicographic comparison.",
+      "nonvacuity": "The externally verified least sequence exists, and every value regenerated in the finite check was inserted exactly once into the seen set.",
+      "quantifiers": "Injectivity compares any two indices in the entire natural-number domain, including across different prime-run blocks.",
+      "scope_and_credit": "Distinctness is stated in line five and retained by the definition of validity in the pinned max-otc statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Twelve and eighteen are eligible. One, a prime, a prime square and thirty-six each fail at least one required condition.",
+      "clause": "eligible",
+      "conclusion": "The range lies in A332785, with the additional conclusion of surjectivity only in the permutation point.",
+      "definitions": "The predicate requires positivity together with both a squared prime divisor and a prime divisor having exponent exactly one.",
+      "dependencies": "The standard natural-number squarefree characterization identifies failure of squarefreeness with divisibility by a prime square.",
+      "hypotheses": "Both exclusions are simultaneous. An allowed number must fail squarefreeness and fail the condition of being powerful.",
+      "nonvacuity": "Twelve has squared divisor four and prime three at exponent one, giving an explicit member of the domain.",
+      "quantifiers": "Validity imposes eligibility at every index. The permutation conclusion quantifies separately over all eligible positive natural numbers.",
+      "scope_and_credit": "Line five invokes Bernard Schott’s A332785. Its fixed entry expressly identifies the two exponent conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Twelve has squared divisor four. A squarefree integer such as six has no witness. Thirty-six needs the other exclusion.",
+      "clause": "square",
+      "conclusion": "The witness gives failure of squarefreeness without prescribing the exact exponent above one or bounding the prime.",
+      "definitions": "A positive integer is not squarefree exactly when some squared prime divides it. General squared factors reduce to a squared prime factor.",
+      "dependencies": "Lean uses Nat.Prime, exponentiation and divisibility. The pinned squarefree equivalence was independently checked against the target.",
+      "hypotheses": "The same term must also have a prime divisor occurring to exponent one. A squared divisor alone does not make a term eligible.",
+      "nonvacuity": "The initial number twelve witnesses this predicate with prime two, and eighteen witnesses it with prime three.",
+      "quantifiers": "For each individual term there must exist a prime whose square divides that term. The prime may differ from term to term.",
+      "scope_and_credit": "The clause expands the first exclusion in line five using A332785’s standard arithmetic terminology.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Twelve has prime three at exponent one. Thirty-six has prime exponents two and two and fails this test.",
+      "clause": "single",
+      "conclusion": "The condition excludes powerful numbers without excluding all multiples of a squared prime.",
+      "definitions": "For a positive number, a divisor prime that does not divide to the second power occurs to exponent exactly one.",
+      "dependencies": "The encoding uses ordinary Nat divisibility and negation. Negating the all-primes powerful predicate produces the indicated witness.",
+      "hypotheses": "Positivity and the existence of a squared prime divisor are independent conjuncts. The repeated and single primes cannot coincide.",
+      "nonvacuity": "The first term twelve supplies both witnesses with two and three, so the two exclusions are consistent.",
+      "quantifiers": "For each term there is a prime divisor whose square does not divide it. This existential witness may change with the term.",
+      "scope_and_credit": "Line five supplies the second exclusion. Bernard Schott’s A332785 records its simultaneous use with failure of squarefreeness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In the first pair, two and three each divide both twelve and eighteen, and neither divides the third term one hundred seventy-five.",
+      "clause": "prime",
+      "conclusion": "The condition enforces a pair separately for each prime. Different prime runs may overlap in the sequence.",
+      "definitions": "Nat.Prime sets the intended domain for the divisor tests and excludes zero, one and composite divisors.",
+      "dependencies": "The Lean point uses Nat.Prime and Nat divisibility at each position. It requires no fixed finite set of primes.",
+      "hypotheses": "When a prime divides the current term, the additional start condition determines whether a new run must be checked.",
+      "nonvacuity": "A prime may be absent everywhere without causing a violation. Presence at the initial index triggers the ordinary run rule.",
+      "quantifiers": "Every prime and every natural index are tested. A prime absent from the term at that index makes the implication vacuous.",
+      "scope_and_credit": "Line five says any prime, and the unrestricted quantifier is also present in the fixed max-otc validity definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the test does not use the saturated arithmetic value of zero minus one as a real predecessor.",
+      "clause": "start",
+      "conclusion": "Every nonempty consecutive run in a natural-indexed sequence has a least index, so every maximal run is reached by the test.",
+      "definitions": "The index-zero disjunct treats the first term as a possible start. Otherwise the preceding index is the natural predecessor.",
+      "dependencies": "The definition relies on the order and predecessor of natural indices. Its start test matches the fixed external Lean declaration.",
+      "hypotheses": "At a positive index that continues a run, the preceding multiple makes this position ineligible to start another run.",
+      "nonvacuity": "The verified beginning twelve, eighteen, one hundred seventy-five gives a start at zero for each of two and three.",
+      "quantifiers": "For a given prime and position, the check applies when the current value is a multiple and there is no preceding multiple.",
+      "scope_and_credit": "The beginning convention interprets the maximal runs of line five for the one-based OEIS display and zero-based Lean function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first two values both contain primes two and three, while the third value one hundred seventy-five contains neither.",
+      "clause": "two",
+      "conclusion": "These two tests exclude singleton runs, runs of at least three, and infinite runs of that prime.",
+      "definitions": "Divisibility at the next index makes a pair and nondivisibility at the following index makes the pair maximal to the right.",
+      "dependencies": "The consecutive-index formulation uses natural successor and shifted evaluation of the same sequence.",
+      "hypotheses": "The current term must be divisible and either be initial or have a predecessor that is not divisible.",
+      "nonvacuity": "The direct finite computation agrees with the displayed first pair and checks that the run stops on both primes.",
+      "quantifiers": "Every possible starting index for every prime is checked. Run length is exactly two at each such index.",
+      "scope_and_credit": "Line five gives the exact length. The equivalent position-by-position requirements appear in the pinned Valid definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lexicographic minima do not exist in every arbitrary family of infinite sequences, so the cited extension argument supplies a real premise.",
+      "clause": "exists",
+      "conclusion": "An existential witness names the sequence under discussion. The separate outer property still needs to be settled.",
+      "definitions": "Leastness is taken over all valid sequences. Its existence can be established independently of either proposed main conclusion.",
+      "dependencies": "The checked R2 proof constructs valid extensions and minimizes successive coordinates. It does not depend on the unproved permutation theorem.",
+      "hypotheses": "No permutation condition is imposed when selecting the least valid sequence. Coverage is conjoined only in the permutation point.",
+      "nonvacuity": "The fixed R2 theorem was recompiled and its existence declaration has only the three standard Lean axioms.",
+      "quantifiers": "The target quantifies over one infinite natural-indexed sequence and demands that it meet both validity and leastness.",
+      "scope_and_credit": "The existence result is credited separately to the pinned reduction by jh005479-sudo, with the OEIS definition credited to De Vlieger.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term can witness twelve at index zero. An ineligible value such as thirty-six is outside the quantified domain.",
+      "clause": "coverage",
+      "conclusion": "Together with distinctness the statement is a bijection from natural indices onto all of A332785.",
+      "definitions": "The validity condition already gives injectivity and containment of the range in A332785. The new condition gives the reverse containment.",
+      "dependencies": "The exact frozen candidate was shown in Lean equivalent to the pinned range-equality formulation, using only the three standard axioms.",
+      "hypotheses": "Coverage is required of the least valid sequence. The existence of some valid permutation or an extension of any finite prefix alone gives no such conclusion.",
+      "nonvacuity": "The independently checked least sequence exists. The finite prefix matches the source table but gives no infinite coverage inference.",
+      "quantifiers": "For every eligible natural number the proposition requires some natural index with exactly that value.",
+      "scope_and_credit": "Line thirteen and June twenty-one revision four give this conjecture. The pinned R2 and R3 reductions require additional support hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "60f0d8293efcb20fcb744b35090fdae8f8f7fd9a93e44abda428f74d11e22b04",
+  "repository": "lean4human/L4H-20261226-093821-C563-DeVliegerPairedMultiplesPermutation",
+  "reviewer_operation": "site-review-yXJ_DPj1K-GHzrShszqZmUzPRtcWzBBttq-wI18RoDI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Line five specifies all valid infinite sequences, eligibility for each term, injectivity and the paired-run rule including the first index. The least-sequence test ranges over all such competitors and was proved equivalent in Lean to the first-difference test. Line thirteen asks whether that least sequence is a permutation of A332785. Validity supplies distinctness and forward range containment, and the final quantified clause supplies reverse containment for every eligible positive integer. No finite bound or additional support assumption is introduced.",
+  "source_digest": "5f8bb1e7cd3f1159e81af4b919a43f09cd53fe728c8df87f354201fdd4dc4d56",
+  "target_id": "proposition"
+}

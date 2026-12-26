@@ -1,0 +1,129 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lexicographically earliest",
+      "id": "least",
+      "lean_fragment": "∀ i : ℕ, (∀ j : ℕ, j < i → a j = b j) → a i ≤ b i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "distinct numbers",
+      "id": "distinct",
+      "lean_fragment": "Function.Injective a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "k in A332785",
+      "id": "eligible",
+      "lean_fragment": "∀ i, deVliegerEligible (a i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "neither squarefree",
+      "id": "square",
+      "lean_fragment": "∃ p : ℕ, Nat.Prime p ∧ p ^ 2 ∣ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "nor powerful",
+      "id": "single",
+      "lean_fragment": "∃ q : ℕ, Nat.Prime q ∧ q ∣ k ∧ ¬ q ^ 2 ∣ k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "any prime p",
+      "id": "prime",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → ∀ i : ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "run of consecutive multiples",
+      "id": "start",
+      "lean_fragment": "p ∣ a i → (i = 0 ∨ ¬ p ∣ a (i - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "length exactly 2",
+      "id": "two",
+      "lean_fragment": "p ∣ a (i + 1) ∧ ¬ p ∣ a (i + 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Lexicographically earliest sequence",
+      "id": "exists",
+      "lean_fragment": "∃ a : ℕ → ℕ, deVliegerFirst a",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "permutation of A332785",
+      "id": "coverage",
+      "lean_fragment": "∀ k : ℕ, deVliegerEligible k → ∃ i : ℕ, a i = k",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-50f6c7da4f840a75e80e2a072fde36c6242fbf17",
+  "reading": {
+    "en": {
+      "contribution": "Every finite prefix can be extended to a permutation. Does the least sequence itself cover the entire set?",
+      "credit": "Michael De Vlieger proposed this conjecture in June 2026. Bernard Schott recorded the set of eligible values. Open Math Agents contains a statement by max-otc and partial results by jh005479-sudo and MBimrose.",
+      "motivation": "Each step must finish some pairs of multiples and avoid extending other pairs. Could these restrictions keep a number waiting forever?",
+      "statement": "Does the lexicographically least sequence contain every eligible integer? Equivalently, is it a permutation of all positive integers that are neither squarefree nor powerful?",
+      "title": "Does De Vlieger’s sequence of paired prime multiples reach every eligible integer"
+    },
+    "zh": {
+      "contribution": "每个有限前缀都可以延拓成一个排列。字典序最小的数列本身能取遍整个集合吗？",
+      "credit": "Michael De Vlieger 于 2026 年 6 月提出猜想。Bernard Schott 记录了合格数的集合。Open Math Agents 有 max-otc 编写的题面和 jh005479-sudo、MBimrose 的部分结果。",
+      "motivation": "每一步既要补齐某些成对的倍数，又不能把已经配好的两项延长。这些限制会让某个数永远等不到机会吗？",
+      "statement": "字典序最小的数列是否包含每个合格整数？也就是说，它是否恰好把所有含有大于一的平方因子且不属于强数的正整数各列出一次？",
+      "title": "De Vlieger 的素数倍数成对数列能否取遍所有合格整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-093821-C563-DeVliegerPairedMultiplesPermutation",
+  "review_scope": {
+    "boundary_cases": "Both prime exponents are required, so one, prime powers and powerful numbers are excluded. Initial runs have no predecessor. The index witnessing a value can be zero.",
+    "correspondence": {
+      "conclusion": "Every eligible number occurs in the least valid sequence. Distinctness and eligibility give the other direction of the permutation assertion.",
+      "correspondence": "The two exponent tests express the two exclusions in the entry. Every run start must have a second hit and a third miss. Comparing a term with every competitor agreeing at all previous indices imposes precisely lexicographic minimality. Ties at a given position impose no condition on later unequal prefixes.",
+      "definitions": "The index starts at zero, corresponding to position one in the entry. Values are positive naturals. Each has a squared prime factor and a prime factor with exponent exactly one. Run starts include index zero. All infinite valid sequences are competitors.",
+      "hypotheses": "Call a positive integer eligible if its prime factorization has one exponent at least two and another equal to one. Consider infinite sequences of distinct eligible integers. For each prime $p$, every maximal run of consecutive multiples of $p$ must have length exactly two, including runs starting at the first term. Take the lexicographically least of these sequences, comparing at the first difference.",
+      "reviewer": "site-review-yXJ_DPj1K-GHzrShszqZmUzPRtcWzBBttq-wI18RoDI",
+      "scope": "Both prime exponents are required, so one, prime powers and powerful numbers are excluded. Initial runs have no predecessor. The index witnessing a value can be zero.",
+      "source_statement": "Does the lexicographically least sequence contain every eligible integer? Equivalently, is it a permutation of all positive integers that are neither squarefree nor powerful?"
+    },
+    "dependencies": "Prime divisibility and coprimality on natural numbers, injectivity and order.",
+    "domains": "The index starts at zero, corresponding to position one in the entry. Values are positive naturals. Each has a squared prime factor and a prime factor with exponent exactly one. Run starts include index zero. All infinite valid sequences are competitors.",
+    "nonvacuity": "The cited existence result provides a least valid infinite sequence. Its first entries are twelve, eighteen and one hundred seventy five.",
+    "preparer": "site-publication-50f6c7da4f840a75e80e2a072fde36c6242fbf17",
+    "reviewer": "site-review-yXJ_DPj1K-GHzrShszqZmUzPRtcWzBBttq-wI18RoDI",
+    "source_sha256": "5f8bb1e7cd3f1159e81af4b919a43f09cd53fe728c8df87f354201fdd4dc4d56",
+    "target_digest": "84e83ccb9c05db63a2c338f5327d9f1f893c2e062e15753324d52b897e077f3a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michael De Vlieger"
+    ],
+    "locator": "Michael De Vlieger, OEIS A397128, revision twelve, lines five and thirteen, the permutation conjecture.",
+    "path": "README.md",
+    "prior_credit": "Michael De Vlieger proposed this conjecture in June 2026. Bernard Schott recorded the set of eligible values. Open Math Agents contains a statement by max-otc and partial results by jh005479-sudo and MBimrose.",
+    "revision": "50f6c7da4f840a75e80e2a072fde36c6242fbf17",
+    "sha256": "5f8bb1e7cd3f1159e81af4b919a43f09cd53fe728c8df87f354201fdd4dc4d56"
+  },
+  "source_digest": "5f8bb1e7cd3f1159e81af4b919a43f09cd53fe728c8df87f354201fdd4dc4d56",
+  "sources": {
+    "README.md": {
+      "sha256": "5f8bb1e7cd3f1159e81af4b919a43f09cd53fe728c8df87f354201fdd4dc4d56"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\n\ndef deVliegerEligible (k : ℕ) : Prop :=\n  0 < k ∧ (∃ p : ℕ, Nat.Prime p ∧ p ^ 2 ∣ k) ∧\n    ∃ q : ℕ, Nat.Prime q ∧ q ∣ k ∧ ¬ q ^ 2 ∣ k\n\ndef deVliegerValid (a : ℕ → ℕ) : Prop :=\n  Function.Injective a ∧ (∀ i, deVliegerEligible (a i)) ∧\n    ∀ p : ℕ, Nat.Prime p → ∀ i : ℕ,\n      p ∣ a i → (i = 0 ∨ ¬ p ∣ a (i - 1)) →\n        p ∣ a (i + 1) ∧ ¬ p ∣ a (i + 2)\n\ndef deVliegerFirst (a : ℕ → ℕ) : Prop :=\n  deVliegerValid a ∧ ∀ b : ℕ → ℕ, deVliegerValid b →\n    ∀ i : ℕ, (∀ j : ℕ, j < i → a j = b j) → a i ≤ b i\n\ndef wishpool_target_prop : Prop :=\n  ∃ a : ℕ → ℕ, deVliegerFirst a ∧\n    ∀ k : ℕ, deVliegerEligible k → ∃ i : ℕ, a i = k\n",
+    "state": "preparing",
+    "target_digest": "84e83ccb9c05db63a2c338f5327d9f1f893c2e062e15753324d52b897e077f3a"
+  },
+  "target_id": "proposition"
+}
