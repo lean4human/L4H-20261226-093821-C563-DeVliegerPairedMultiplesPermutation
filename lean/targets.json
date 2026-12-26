@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-093821-C563-DeVliegerPairedMultiplesPermutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "84e83ccb9c05db63a2c338f5327d9f1f893c2e062e15753324d52b897e077f3a",
+      "source": {
+        "revision": "50f6c7da4f840a75e80e2a072fde36c6242fbf17",
+        "path": "README.md",
+        "sha256": "5f8bb1e7cd3f1159e81af4b919a43f09cd53fe728c8df87f354201fdd4dc4d56",
+        "authors": [
+          "Michael De Vlieger"
+        ],
+        "locator": "Michael De Vlieger, OEIS A397128, revision twelve, lines five and thirteen, the permutation conjecture.",
+        "prior_credit": "Michael De Vlieger proposed this conjecture in June 2026. Bernard Schott recorded the set of eligible values. Open Math Agents contains a statement by max-otc and partial results by jh005479-sudo and MBimrose."
+      },
+      "reading": {
+        "en": {
+          "statement": "Does the lexicographically least sequence contain every eligible integer? Equivalently, is it a permutation of all positive integers that are neither squarefree nor powerful?",
+          "title": "Does De Vlieger’s sequence of paired prime multiples reach every eligible integer",
+          "value": "Every finite prefix can be extended to a permutation. Does the least sequence itself cover the entire set?"
+        },
+        "zh": {
+          "statement": "字典序最小的数列是否包含每个合格整数？也就是说，它是否恰好把所有含有大于一的平方因子且不属于强数的正整数各列出一次？",
+          "title": "De Vlieger 的素数倍数成对数列能否取遍所有合格整数",
+          "value": "每个有限前缀都可以延拓成一个排列。字典序最小的数列本身能取遍整个集合吗？"
+        }
+      }
+    }
+  }
 }
