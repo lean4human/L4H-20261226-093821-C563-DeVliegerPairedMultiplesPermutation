@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "84e83ccb9c05db63a2c338f5327d9f1f893c2e062e15753324d52b897e077f3a",
-      "source": {
-        "revision": "50f6c7da4f840a75e80e2a072fde36c6242fbf17",
-        "path": "README.md",
-        "sha256": "5f8bb1e7cd3f1159e81af4b919a43f09cd53fe728c8df87f354201fdd4dc4d56",
-        "authors": [
-          "Michael De Vlieger"
-        ],
-        "locator": "Michael De Vlieger, OEIS A397128, revision twelve, lines five and thirteen, the permutation conjecture.",
-        "prior_credit": "Michael De Vlieger proposed this conjecture in June 2026. Bernard Schott recorded the set of eligible values. Open Math Agents contains a statement by max-otc and partial results by jh005479-sudo and MBimrose."
-      },
       "reading": {
         "en": {
           "statement": "Does the lexicographically least sequence contain every eligible integer? Equivalently, is it a permutation of all positive integers that are neither squarefree nor powerful?",
@@ -35,7 +23,43 @@
           "title": "De Vlieger 的素数倍数成对数列能否取遍所有合格整数",
           "value": "每个有限前缀都可以延拓成一个排列。字典序最小的数列本身能取遍整个集合吗？"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Both prime exponents are required, so one, prime powers and powerful numbers are excluded. Initial runs have no predecessor. The index witnessing a value can be zero.",
+        "correspondence": {
+          "conclusion": "Every eligible number occurs in the least valid sequence. Distinctness and eligibility give the other direction of the permutation assertion.",
+          "correspondence": "The two exponent tests express the two exclusions in the entry. Every run start must have a second hit and a third miss. Comparing a term with every competitor agreeing at all previous indices imposes precisely lexicographic minimality. Ties at a given position impose no condition on later unequal prefixes.",
+          "definitions": "The index starts at zero, corresponding to position one in the entry. Values are positive naturals. Each has a squared prime factor and a prime factor with exponent exactly one. Run starts include index zero. All infinite valid sequences are competitors.",
+          "hypotheses": "Call a positive integer eligible if its prime factorization has one exponent at least two and another equal to one. Consider infinite sequences of distinct eligible integers. For each prime $p$, every maximal run of consecutive multiples of $p$ must have length exactly two, including runs starting at the first term. Take the lexicographically least of these sequences, comparing at the first difference.",
+          "reviewer": "site-review-yXJ_DPj1K-GHzrShszqZmUzPRtcWzBBttq-wI18RoDI",
+          "scope": "Both prime exponents are required, so one, prime powers and powerful numbers are excluded. Initial runs have no predecessor. The index witnessing a value can be zero.",
+          "source_statement": "Does the lexicographically least sequence contain every eligible integer? Equivalently, is it a permutation of all positive integers that are neither squarefree nor powerful?"
+        },
+        "dependencies": "Prime divisibility and coprimality on natural numbers, injectivity and order.",
+        "domains": "The index starts at zero, corresponding to position one in the entry. Values are positive naturals. Each has a squared prime factor and a prime factor with exponent exactly one. Run starts include index zero. All infinite valid sequences are competitors.",
+        "evidence": {
+          "audit_sha256": "b83a1629f3611f8ffccb13858036bdf93931d0ab1ac5bf28080d9cf2ef7af9df",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60f0d8293efcb20fcb744b35090fdae8f8f7fd9a93e44abda428f74d11e22b04"
+        },
+        "nonvacuity": "The cited existence result provides a least valid infinite sequence. Its first entries are twelve, eighteen and one hundred seventy five.",
+        "preparer": "site-publication-50f6c7da4f840a75e80e2a072fde36c6242fbf17",
+        "reviewer": "site-review-yXJ_DPj1K-GHzrShszqZmUzPRtcWzBBttq-wI18RoDI",
+        "source_sha256": "5f8bb1e7cd3f1159e81af4b919a43f09cd53fe728c8df87f354201fdd4dc4d56",
+        "target_digest": "84e83ccb9c05db63a2c338f5327d9f1f893c2e062e15753324d52b897e077f3a"
+      },
+      "source": {
+        "authors": [
+          "Michael De Vlieger"
+        ],
+        "locator": "Michael De Vlieger, OEIS A397128, revision twelve, lines five and thirteen, the permutation conjecture.",
+        "path": "README.md",
+        "prior_credit": "Michael De Vlieger proposed this conjecture in June 2026. Bernard Schott recorded the set of eligible values. Open Math Agents contains a statement by max-otc and partial results by jh005479-sudo and MBimrose.",
+        "revision": "50f6c7da4f840a75e80e2a072fde36c6242fbf17",
+        "sha256": "5f8bb1e7cd3f1159e81af4b919a43f09cd53fe728c8df87f354201fdd4dc4d56"
+      },
+      "state": "ready",
+      "target_digest": "84e83ccb9c05db63a2c338f5327d9f1f893c2e062e15753324d52b897e077f3a"
     }
   }
 }
